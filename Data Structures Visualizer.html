@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<!-- saved from url=(0099)file:///C:/Users/Tuvitha/Downloads/data_structures_visualizer/data_structures_visualizer/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structures Visualizer</title>
+    <link rel="stylesheet" href="./Data Structures Visualizer_files/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand-mark">DS</div>
+    <div>
+        <h1>Data Structures Visualizer</h1>
+        <p>Interactive Data Structures Learning Platform</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <div>
+            <p class="eyebrow">DATA STRUCTURES LAB</p>
+            <h2>Explore Data Structures Visually</h2>
+            <p>Understand operations, algorithms and their working through interactive demonstrations.</p>
+        </div>
+        <div class="intro-chip">10 Interactive Modules</div>
+    </section>
+
+    <nav class="tabs">
+        <button class="tab" data-panel="stack">Stack</button>
+        <button class="tab" data-panel="hanoi">Tower of Hanoi</button>
+        <button class="tab" data-panel="queue">Queue</button>
+        <button class="tab" data-panel="sll">Singly Linked List</button>
+        <button class="tab" data-panel="sparse">Sparse Matrix</button>
+        <button class="tab" data-panel="csll">Circular Linked List</button>
+        <button class="tab" data-panel="traversal">Tree Traversal</button>
+        <button class="tab" data-panel="bt">Binary Tree</button>
+        <button class="tab" data-panel="bst">Binary Search Tree</button>
+        <button class="tab active" data-panel="avl">AVL Tree</button>
+    </nav>
+
+    <!-- MODULE 1: STACK -->
+
+    <section id="stack" class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">MODULE 01</p>
+                <h2>Stack Operations</h2>
+            </div>
+            <span class="tag">LIFO</span>
+        </div>
+
+        <p class="help">Stack follows Last In First Out. Elements are inserted and deleted from the TOP.</p>
+
+        <div class="input-row">
+            <input id="stackValue" placeholder="Enter element">
+            <button id="pushStack" class="primary">PUSH</button>
+            <button id="popStack" class="secondary">POP</button>
+            <button id="peekStack" class="secondary">PEEK</button>
+            <button id="clearStack" class="secondary">RESET</button>
+        </div>
+
+        <div class="structure-layout">
+            <div class="visual-card">
+                <div class="visual-title">
+                    <strong>STACK</strong>
+                    <span id="stackCount">0 / 8</span>
+                </div>
+                <div id="stackVisual" class="stack-visual">Stack is empty</div>
+            </div>
+            <div class="info-card">
+                <h3>Operation Status</h3>
+                <p id="stackStatus" class="status">Ready.</p>
+                <p class="small-note">Overflow: Stack is full.<br>Underflow: Stack is empty.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 2: TOWER OF HANOI -->
+
+    <section id="hanoi" class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">MODULE 02</p>
+                <h2>Tower of Hanoi</h2>
+            </div>
+            <span class="tag">Recursion</span>
+        </div>
+
+        <p class="help">Move all disks from Source to Destination using the Auxiliary peg. A larger disk cannot be placed on a smaller disk.</p>
+
+        <div class="input-row">
+            <label for="hanoiDisks">Number of disks:</label>
+            <select id="hanoiDisks">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3" selected="">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+            </select>
+            <button id="hanoiReset" class="secondary">RESET</button>
+            <button id="hanoiNext" class="primary">NEXT MOVE</button>
+            <button id="hanoiAuto" class="secondary">AUTO SOLVE</button>
+        </div>
+
+        <div class="hanoi-summary">
+            <strong id="hanoiMoveCount">Moves: 0 / 7</strong>
+            <span id="hanoiStatus" class="status">Ready. Select Next Move or Auto Solve.</span>
+        </div>
+
+        <div id="hanoiBoard" class="hanoi-board">
+            <div class="hanoi-peg" data-peg="A">
+                <div class="peg-label">SOURCE (A)</div>
+                <div class="peg-stick"></div>
+                <div class="disk-stack"><div class="hanoi-disk" style="width: 89px;">3</div><div class="hanoi-disk" style="width: 71px;">2</div><div class="hanoi-disk" style="width: 53px;">1</div></div>
+            </div>
+            <div class="hanoi-peg" data-peg="B">
+                <div class="peg-label">AUXILIARY (B)</div>
+                <div class="peg-stick"></div>
+                <div class="disk-stack"></div>
+            </div>
+            <div class="hanoi-peg" data-peg="C">
+                <div class="peg-label">DESTINATION (C)</div>
+                <div class="peg-stick"></div>
+                <div class="disk-stack"></div>
+            </div>
+            <div class="hanoi-base"></div>
+        </div>
+
+        <div id="hanoiLog" class="result-box">Move history will appear here.</div>
+    </section>
+
+    <!-- MODULE 3: QUEUE -->
+
+    <section id="queue" class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">MODULE 03</p>
+                <h2>Queue Operations</h2>
+            </div>
+            <span class="tag">FIFO</span>
+        </div>
+
+        <p class="help">Queue follows First In First Out. Insertion takes place at REAR and deletion at FRONT.</p>
+
+        <div class="input-row">
+            <input id="queueValue" placeholder="Enter element">
+            <button id="enqueue" class="primary">ENQUEUE</button>
+            <button id="dequeue" class="secondary">DEQUEUE</button>
+            <button id="frontQueue" class="secondary">FRONT</button>
+            <button id="clearQueue" class="secondary">RESET</button>
+        </div>
+
+        <div class="structure-layout">
+            <div class="visual-card">
+                <div class="visual-title">
+                    <strong>QUEUE</strong>
+                    <span id="queueCount">0 / 8</span>
+                </div>
+                <div class="queue-labels">
+                    <span>FRONT</span>
+                    <span>REAR</span>
+                </div>
+                <div id="queueVisual" class="queue-visual">Queue is empty</div>
+            </div>
+            <div class="info-card">
+                <h3>Operation Status</h3>
+                <p id="queueStatus" class="status">Ready.</p>
+                <p class="small-note">Overflow: Queue is full.<br>Underflow: Queue is empty.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 4: SINGLY LINKED LIST -->
+
+    <section id="sll" class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">MODULE 04</p>
+                <h2>Singly Linked List</h2>
+            </div>
+            <span class="tag">Dynamic Structure</span>
+        </div>
+
+        <p class="help">Each node contains data and a pointer to the next node. The last node points to NULL.</p>
+
+        <div class="list-controls">
+            <input id="listValue" placeholder="Enter node value">
+            <input id="listPosition" type="number" min="1" placeholder="Position">
+            <button id="insertHead" class="primary">Insert Head</button>
+            <button id="insertTail" class="primary">Insert Tail</button>
+            <button id="insertPosition" class="secondary">Insert Position</button>
+        </div>
+
+        <div class="list-controls">
+            <input id="deleteValue" placeholder="Value to delete">
+            <button id="deleteNode" class="secondary">DELETE</button>
+            <input id="searchValue" placeholder="Value to search">
+            <button id="searchNode" class="secondary">SEARCH</button>
+            <button id="clearList" class="secondary">CLEAR</button>
+        </div>
+
+        <div class="visual-card">
+            <div class="visual-title">
+                <strong>LINKED LIST</strong>
+                <span id="listCount">0 nodes</span>
+            </div>
+            <div id="linkedListVisual" class="linked-list-visual">HEAD → NULL</div>
+        </div>
+
+        <p id="listStatus" class="status list-status">Ready.</p>
+        <div id="listTraversal" class="result-box">HEAD → NULL</div>
+    </section>
+
+    <!-- MODULE 5: SPARSE MATRIX -->
+
+    <section id="sparse" class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">MODULE 05</p>
+                <h2>Sparse Matrix Representation</h2>
+            </div>
+            <span class="tag">Triplet Representation</span>
+        </div>
+
+        <p class="help">A sparse matrix contains mostly zero elements. Convert the matrix into triplet representation to store only non-zero values.</p>
+
+        <div class="input-row">
+            <label for="sparseRows">Rows:</label>
+            <input id="sparseRows" type="number" min="1" max="8" value="3">
+            <label for="sparseCols">Columns:</label>
+            <input id="sparseCols" type="number" min="1" max="8" value="3">
+            <button id="createSparse" class="primary">CREATE MATRIX</button>
+            <button id="convertSparse" class="secondary">CONVERT</button>
+        </div>
+
+        <div id="sparseMatrix" class="matrix-grid" style="display: grid; grid-template-columns: repeat(3, minmax(45px, 1fr)); gap: 8px;"><input type="number" aria-label="Row 1, column 1"><input type="number" aria-label="Row 1, column 2"><input type="number" aria-label="Row 1, column 3"><input type="number" aria-label="Row 2, column 1"><input type="number" aria-label="Row 2, column 2"><input type="number" aria-label="Row 2, column 3"></div>
+        <div id="sparseResult" class="result-box">Enter matrix values and click CONVERT.</div>
+        <p id="sparseStatus" class="status">Matrix created successfully.</p>
+    </section>
+
+    <!-- MODULE 6: CIRCULAR SINGLY LINKED LIST -->
+
+    <section id="csll" class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">MODULE 06</p>
+                <h2>Circular Singly Linked List</h2>
+            </div>
+            <span class="tag">Circular Structure</span>
+        </div>
+
+        <p class="help">In a circular singly linked list, the last node points back to the first node instead of NULL.</p>
+
+        <div class="input-row">
+            <input id="csllValue" placeholder="Enter node value">
+            <button id="csllInsert" class="primary">INSERT</button>
+            <button id="csllDelete" class="secondary">DELETE</button>
+            <button id="csllTraverse" class="secondary">TRAVERSE</button>
+            <button id="csllClear" class="secondary">CLEAR</button>
+        </div>
+
+        <div class="visual-card">
+            <div class="visual-title">
+                <strong>CIRCULAR LINKED LIST</strong>
+                <span id="csllCount">0 nodes</span>
+            </div>
+            <div id="csllVisual" class="linked-list-visual">HEAD → NULL</div>
+        </div>
+
+        <p id="csllStatus" class="status list-status">Circular linked list cleared.</p>
+        <div id="csllTraversal" class="result-box">Traversal will appear here.</div>
+    </section>
+
+    <!-- MODULE 7: TREE TRAVERSAL -->
+
+    <section id="traversal" class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">MODULE 07</p>
+                <h2>Tree Traversal</h2>
+            </div>
+            <span class="tag">DFS Algorithms</span>
+        </div>
+
+        <p class="help">Explore Inorder, Preorder and Postorder traversal using a sample binary tree.</p>
+
+        <div class="input-row">
+            <button id="inorderBtn" class="primary">INORDER</button>
+            <button id="preorderBtn" class="secondary">PREORDER</button>
+            <button id="postorderBtn" class="secondary">POSTORDER</button>
+            <button id="resetTraversal" class="secondary">RESET</button>
+        </div>
+
+        <div id="traversalTree" class="tree-visual"><div class="tree-root"><div class="tree-node-wrapper"><div class="tree-node">A</div><div class="tree-children"><div class="tree-node-wrapper"><div class="tree-node">B</div><div class="tree-children"><div class="tree-node-wrapper"><div class="tree-node">D</div></div><div class="tree-node-wrapper"><div class="tree-node">E</div></div></div></div><div class="tree-node-wrapper"><div class="tree-node">C</div><div class="tree-children"><div class="tree-node-wrapper"><div class="tree-node">F</div></div><div class="tree-node-wrapper"><div class="tree-node">G</div></div></div></div></div></div></div></div>
+        <div id="traversalResult" class="result-box">Select a traversal method.</div>
+    </section>
+
+    <!-- MODULE 8: BINARY TREE -->
+
+    <section id="bt" class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">MODULE 08</p>
+                <h2>Binary Tree</h2>
+            </div>
+            <span class="tag">Maximum 2 Children</span>
+        </div>
+
+        <p class="help">A binary tree is a tree data structure in which each node has at most two children.</p>
+
+        <div class="input-row">
+            <input id="btValue" placeholder="Enter node value">
+            <button id="btInsert" class="primary">INSERT LEVEL ORDER</button>
+            <button id="btDelete" class="secondary">DELETE LAST</button>
+            <button id="btClear" class="secondary">CLEAR</button>
+        </div>
+
+        <div id="btVisual" class="tree-visual"><div class="tree-root"><div class="tree-node-wrapper"><div class="tree-node">60</div><div class="tree-children"><div class="tree-node-wrapper"><div class="tree-node">30</div><div class="tree-children"><div class="tree-node-wrapper"><div class="tree-node">05</div></div><div class="tree-node-wrapper"><div class="tree-node">50</div></div></div></div><div class="tree-node-wrapper"><div class="tree-node">10</div></div></div></div></div></div>
+        <p id="btStatus" class="status">50 inserted in level order.</p>
+    </section>
+
+    <!-- MODULE 9: BINARY SEARCH TREE -->
+
+    <section id="bst" class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">MODULE 09</p>
+                <h2>Binary Search Tree</h2>
+            </div>
+            <span class="tag">BST</span>
+        </div>
+
+        <p class="help">In a BST, smaller values are placed on the left and larger values are placed on the right.</p>
+
+        <div class="input-row">
+            <input id="bstValue" type="number" placeholder="Enter number">
+            <button id="bstInsert" class="primary">INSERT</button>
+            <button id="bstSearch" class="secondary">SEARCH</button>
+            <button id="bstDelete" class="secondary">DELETE</button>
+            <button id="bstClear" class="secondary">CLEAR</button>
+        </div>
+
+        <div id="bstVisual" class="tree-visual">Tree is empty</div>
+        <div id="bstResult" class="result-box">BST operations will appear here.</div>
+    </section>
+
+    <!-- MODULE 10: AVL TREE -->
+
+    <section id="avl" class="panel active">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">MODULE 10</p>
+                <h2>AVL Tree</h2>
+            </div>
+            <span class="tag">Self-Balancing BST</span>
+        </div>
+
+        <p class="help">An AVL tree is a self-balancing binary search tree. Its balance factor must be -1, 0 or +1.</p>
+
+        <div class="input-row">
+            <input id="avlValue" type="number" placeholder="Enter number">
+            <button id="avlInsert" class="primary">INSERT</button>
+            <button id="avlDelete" class="secondary">DELETE</button>
+            <button id="avlClear" class="secondary">CLEAR</button>
+        </div>
+
+        <div id="avlVisual" class="tree-visual"><div class="tree-root"><div class="tree-node-wrapper"><div class="tree-node">4<small class="balance-label">BF: -1</small></div><div class="tree-children"><div class="tree-node-wrapper"><div class="tree-node">2<small class="balance-label">BF: 0</small></div><div class="tree-children"><div class="tree-node-wrapper"><div class="tree-node">1<small class="balance-label">BF: 0</small></div></div><div class="tree-node-wrapper"><div class="tree-node">3<small class="balance-label">BF: 0</small></div></div></div></div><div class="tree-node-wrapper"><div class="tree-node">6<small class="balance-label">BF: -1</small></div><div class="tree-children"><div class="tree-node-wrapper"><div class="tree-node">5<small class="balance-label">BF: 0</small></div></div><div class="tree-node-wrapper"><div class="tree-node">11<small class="balance-label">BF: 1</small></div><div class="tree-children"><div class="tree-node-wrapper"><div class="tree-node">7<small class="balance-label">BF: 0</small></div></div><div class="tree-node-wrapper"></div></div></div></div></div></div></div></div></div>
+        <div id="avlResult" class="result-box">2 inserted. AVL tree balanced automatically.</div>
+    </section>
+
+    <footer>
+        <p>Data Structures Visualizer | Academic Mini Project</p>
+        <p>Learn · Practice · Visualize</p>
+    </footer>
+
+</main>
+
+<script src="./Data Structures Visualizer_files/script.js"></script>
+
+
+</body></html>
